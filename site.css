@@ -150,6 +150,10 @@ details.cs[open] summary::before{content:"\2212"}
 .when{font-family:var(--f-mono);font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;line-height:1.5}
 .role h3{font-size:20px;font-weight:700}
 .role .org{font-size:14.5px;color:var(--mute);margin-top:2px}
+.role .honor{margin-top:8px}
+.role .honor a{display:inline-flex;align-items:center;gap:8px;max-width:100%;text-decoration:none}
+.role .honor a:hover span{text-decoration:underline}
+.role .honor img{width:36px;height:36px;flex:none;border-radius:4px}
 .role ul{margin:10px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
 .role li{font-size:15px;color:var(--ink-2)}
 
