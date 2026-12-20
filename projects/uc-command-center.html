@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>UC Command Center | Bo Oetjen</title>
-<meta name="description" content="A dashboard that runs my degree: this week's plan synced live with Todoist, a semester calendar, grades with a GPA simulator, an academic advising tracker and statistics on study time versus results.">
+<meta name="description" content="A dashboard that runs my degree: its own weekly planner, a semester calendar, grades with a GPA simulator, advising, certifications, AI-written practice quizzes and study stats. It replaced Todoist.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="UC Command Center | Bo Oetjen">
-<meta property="og:description" content="A dashboard that runs my degree: this week's plan synced live with Todoist, a semester calendar, grades with a GPA simulator, an academic advising tracker and statistics on study time versus results.">
+<meta property="og:description" content="A dashboard that runs my degree: its own weekly planner, a semester calendar, grades with a GPA simulator, advising, certifications, AI-written practice quizzes and study stats. It replaced Todoist.">
 <meta property="og:image" content="https://bo-oetjen.com/og-uc.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,23 +31,23 @@
       <div class="crumb"><a href="../index.html#projects">← All projects</a></div>
       <div class="e-top"><span class="label">Personal · <b>School operations</b></span><span class="tag live">Used daily</span></div>
       <h1>UC Command Center</h1>
-      <p class="sum">A dashboard that runs my degree: this week's plan synced live with Todoist, a semester calendar, grades with a GPA simulator, an academic advising tracker and statistics on study time versus results.</p>
-      <figure class="shot"><img alt="UC Command Center weekly planner: tasks by day with course tags and time estimates, summary tiles for time left and tasks done, and a sidebar of upcoming quizzes and exams." height="900" loading="lazy" src="../uc-command-center.webp" width="1440"/><figcaption>The This Week view, shown with sample data. Checking a task off here completes it in Todoist.</figcaption></figure>
+      <p class="sum">A dashboard that runs my degree: its own weekly planner with study-step rollover, a semester calendar, grades with a GPA simulator, an academic advising tracker, certification tracking, AI-written practice quizzes and statistics on study time versus results. It began synced to Todoist; I iterated away from Todoist and built that task and planning work directly into the dashboard, removing a separate app from my workflow.</p>
+      <figure class="shot"><img alt="UC Command Center weekly planner: tasks by day with course tags and time estimates, summary tiles for time left and tasks done, and a sidebar of upcoming quizzes and exams." height="900" loading="lazy" src="../uc-command-center.webp" width="1440"/><figcaption>The This Week view, shown with sample data. Tasks now live in the dashboard's own database, not in Todoist.</figcaption></figure>
       <div class="stats">
 <div class="stat"><b>62</b><span>changes shipped and logged in 10 days</span></div>
 <div class="stat"><b>8</b><span>views: planner, calendar, grades, advising, stats and more</span></div>
-<div class="stat"><b>Live</b><span>two-way sync: click a task to complete it in Todoist</span></div>
+<div class="stat"><b>1</b><span>app instead of two: I moved planning in from Todoist</span></div>
 </div>
       <div class="spec">
 <div><span class="label">Problem</span><p>Five courses, a full-time job and deadlines spread across Canvas, syllabi, email and Todoist. No single view of what was due, how I was doing, or what to register for next.</p></div>
-<div><span class="label">Built</span><p>An installable web app wired to Todoist, with a shared database for grades, syllabi and advising notes, plus its own backlog and change log.</p></div>
+<div><span class="label">Built</span><p>An installable web app with its own task list and planner, a shared database for grades, syllabi and advising notes, plus its own backlog and change log. It started wired to Todoist; I later built that functionality into the app itself.</p></div>
 <div><span class="label">Result</span><p>62 logged changes in the first 10 days. It replaced a weekly planner I rebuilt by hand and became the one place I check each morning.</p></div>
 </div>
-      <div class="tools"><span>HTML · CSS · JavaScript</span><span>Todoist API via MCP</span><span>Shared database</span><span>Claude</span><span>PWA (installed as a Mac app)</span></div>
+      <div class="tools"><span>HTML · CSS · JavaScript</span><span>Shared database</span><span>Claude</span><span>PWA (installed as a Mac app)</span></div>
     </section>
     <section id="story">
       <div class="sec-head"><h2>The full story</h2><p>The problem, what I built and why, and what's next.</p></div>
-      <article class="story"><div><h4>Why I built it</h4><p>I started with a printable weekly planner generated from Todoist. It worked, but keeping it current was a job in itself. The Command Center makes the planner live and adds the parts of school that had no home: grades, degree requirements and conversations with my advisor.</p></div>
+      <article class="story"><div><h4>Why I built it</h4><p>I started with a printable weekly planner generated from Todoist. It worked, but keeping it current was a job in itself. The Command Center makes the planner live and adds the parts of school that had no home: grades, degree requirements and conversations with my advisor.</p><p>At first the dashboard synced with Todoist. Once it could do the job itself, I built task lists, weekly planning and study-step rollover directly into it and stopped using Todoist. One less app to maintain and keep in sync, and one place that holds everything.</p></div>
 <div><h4>What it does</h4>
 <ul>
 <li><b>This Week:</b> tasks grouped by course and ordered by urgency, a "time left today" estimate, and automatic roll-forward of unfinished work that marks genuine overdue items differently from work started early.</li>
@@ -55,12 +55,14 @@
 <li><b>Grades &amp; GPA:</b> a grade book per course and a GPA simulator that applies each syllabus's drop and replacement rules, with what-if scores that are never saved over real ones.</li>
 <li><b>Academic Advising:</b> requirements remaining, courses I'm eligible to register for, alternative course plans and a log of advisor replies.</li>
 <li><b>Statistics:</b> estimated effort by course and week compared with grades, so I can see where time is going.</li>
+<li><b>Certifications:</b> each AI certification I'm working toward is tracked like a course, with notes, scores and an exam guide.</li>
+<li><b>Notes &amp; quizzes:</b> a notes editor with quiz blocks, a Quiz me practice round, and a Quiz/Exam Prep tab where Claude writes printable practice quizzes and exams from my notes.</li>
 <li><b>Admin:</b> a backlog with statuses (Planned, In Progress, Not Planned, Done) and a dated change log. I run my own tool the way I'd run a product.</li>
 </ul>
 </div>
 <div><h4>Decisions worth noting</h4>
 <ul>
-<li>Todoist stays the source of truth. The dashboard reads and completes tasks but never rewrites an instructor's due date.</li>
+<li>Cut the extra app. The first version read and completed tasks in Todoist. Once the dashboard could plan the week on its own, I moved tasks into its own database and retired the Todoist link rather than keep paying for and maintaining two tools.</li>
 <li>Timezone safety: the date is always checked in Eastern time, after an early bug flagged work overdue hours before midnight.</li>
 <li>Every change is logged, so I can explain why the tool behaves the way it does.</li>
 </ul>
@@ -68,7 +70,7 @@
     </section>
     <div class="cta-band"><p>Want to talk about a build like this for your team?</p><div><a class="btn" href="mailto:bo.oetjen@gmail.com?subject=Hello%20from%20your%20portfolio" data-ev="clicked_email">Email me</a><a class="btn ghost" href="https://www.linkedin.com/in/bo-oetjen" target="_blank" rel="noopener">LinkedIn ↗</a></div></div>
     <nav class="pager" aria-label="More projects"><a href="tam-command-center.html"><span class="label">← Previous</span><b>TAM Command Center &amp; SOW Builder</b></a><a class="nx" href="family-cruise-planner.html"><span class="label">Next →</span><b>Family Cruise Planner</b></a></nav>
-    <p class="foot" style="margin-top:-56px">Work projects are described without customer data or proprietary details. Updated November 2026. This site uses Microsoft Clarity to measure visits and how pages are used; see the <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft Privacy Statement</a>.</p>
+    <p class="foot" style="margin-top:-56px">Work projects are described without customer data or proprietary details. Updated December 2026. This site uses Microsoft Clarity to measure visits and how pages are used; see the <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft Privacy Statement</a>.</p>
   </main>
 </div>
 
