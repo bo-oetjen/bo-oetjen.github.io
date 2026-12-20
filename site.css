@@ -1,22 +1,22 @@
 img{max-width:100%}[hidden]{display:none!important}
 
 /* Layout: a builder's logbook. Sticky index on the left (desktop), one long column of entries.
-   Every build is filed the same way: problem, what was built, result, tools. Cobalt marks action, green marks a passed check. */
+   Every build is filed the same way: problem, what was built, result, tools. Navy marks action, green marks a passed check. */
 :root{
-  --paper:#F5F6F3; --sheet:#FFFFFF; --ink:#14212A; --ink-2:#3D4C56; --mute:#6A7882; --rule:#DCE1DE; --rule-2:#C4CCC8;
-  --cobalt:#2448C9; --cobalt-ink:#FFFFFF; --cobalt-soft:#E6ECFB;
+  --paper:#EFEFED; --sheet:#FAFAF8; --ink:#24262A; --ink-2:#4D5057; --mute:#62656C; --rule:#D6D7D4; --rule-2:#C2C4C1;
+  --cobalt:#1C3157; --cobalt-ink:#FFFFFF; --cobalt-soft:#E2E6EE;
   --pass:#1F7A4D; --pass-soft:#E2F2E8; --warn:#9A5B00; --warn-soft:#FBF0DA;
-  --f-display:'Bricolage Grotesque','Avenir Next','Segoe UI',system-ui,sans-serif;
-  --f-body:'IBM Plex Sans',-apple-system,'Segoe UI',Roboto,sans-serif;
-  --f-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --f-display:'Archivo','Avenir Next','Segoe UI',system-ui,sans-serif;
+  --f-body:'Archivo',-apple-system,'Segoe UI',Roboto,sans-serif;
+  --f-mono:'Archivo',-apple-system,'Segoe UI',Roboto,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#0E151A; --sheet:#151F26; --ink:#E8EDEA; --ink-2:#B9C4C0; --mute:#8D9A97; --rule:#24323A; --rule-2:#33444D;
-  --cobalt:#8FA8FF; --cobalt-ink:#0B1433; --cobalt-soft:#1B2747;
+  --paper:#121417; --sheet:#1B1E23; --ink:#ECEEF0; --ink-2:#C0C5CC; --mute:#9AA0A8; --rule:#30343B; --rule-2:#3E434B;
+  --cobalt:#A8BDE0; --cobalt-ink:#0F1A2E; --cobalt-soft:#1A2233;
   --pass:#7FD3A4; --pass-soft:#14301F; --warn:#F0C36A; --warn-soft:#33270F; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --paper:#0E151A; --sheet:#151F26; --ink:#E8EDEA; --ink-2:#B9C4C0; --mute:#8D9A97; --rule:#24323A; --rule-2:#33444D;
-  --cobalt:#8FA8FF; --cobalt-ink:#0B1433; --cobalt-soft:#1B2747;
+  --paper:#121417; --sheet:#1B1E23; --ink:#ECEEF0; --ink-2:#C0C5CC; --mute:#9AA0A8; --rule:#30343B; --rule-2:#3E434B;
+  --cobalt:#A8BDE0; --cobalt-ink:#0F1A2E; --cobalt-soft:#1A2233;
   --pass:#7FD3A4; --pass-soft:#14301F; --warn:#F0C36A; --warn-soft:#33270F; color-scheme:dark}
 
 *{box-sizing:border-box}
@@ -301,7 +301,7 @@ a.pf:hover{border-color:var(--cobalt)}
 /* GPA badge (hero) and header GPA chip on every page */
 .gpa-badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--cobalt);background:var(--cobalt-soft);border:1px solid var(--cobalt);border-radius:999px;padding:4px 11px;text-decoration:none;white-space:nowrap}
 .gpa-badge::before{content:"★"}
-.gpa-badge:hover{background:var(--cobalt);color:#fff}
+.gpa-badge:hover{background:var(--cobalt);color:var(--cobalt-ink)}
 .tb-gpa{font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--cobalt);background:var(--cobalt-soft);border-radius:999px;padding:2px 8px;margin-left:10px;white-space:nowrap;vertical-align:middle}
 .hero .open-to{margin-top:14px;font-size:16px;color:var(--ink-2);max-width:60ch}
 .hero .open-to b{color:var(--ink);font-weight:600}
