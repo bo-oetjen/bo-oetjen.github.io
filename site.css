@@ -318,18 +318,18 @@ a.stat:hover i,a.stat:focus-visible i{text-decoration:underline;text-underline-o
 
 @media (max-width:720px){
   /* Phones: show the three proof numbers right under the headline */
-  #top{display:flex;flex-direction:column}
-  #top .hero,#top .hero>div{display:contents}
-  #top .portrait{order:0}
-  #top .kicker{order:1;margin-top:14px}
-  #top h1{order:2}
-  #top .proof{order:3;margin-top:20px;gap:10px}
-  #top .lede,#top .open-to{order:4}
-  #top .cta-row{order:5}
-  #top .praise{order:6}
-  #top .pf{padding:14px 16px}
-  #top .pf .pn{font-size:30px}
-  #top .pf .pd{display:none}
+  #top.home-top{display:flex;flex-direction:column}
+  #top.home-top .hero,#top.home-top .hero>div{display:contents}
+  #top.home-top .portrait{order:0}
+  #top.home-top .kicker{order:1;margin-top:14px}
+  #top.home-top h1{order:2}
+  #top.home-top .proof{order:3;margin-top:20px;gap:10px}
+  #top.home-top .lede,#top.home-top .open-to{order:4}
+  #top.home-top .cta-row{order:5}
+  #top.home-top .praise{order:6}
+  #top.home-top .pf{padding:14px 16px}
+  #top.home-top .pf .pn{font-size:30px}
+  #top.home-top .pf .pd{display:none}
   .keep-cards{grid-template-columns:minmax(0,1fr)}
   .tb-gpa{margin-left:8px}
 }
