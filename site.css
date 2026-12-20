@@ -297,3 +297,39 @@ a.pf:hover{border-color:var(--cobalt)}
   .pager{grid-template-columns:minmax(0,1fr)}
   .pager a.nx{grid-column:1}
 }
+
+/* GPA badge (hero) and header GPA chip on every page */
+.gpa-badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--cobalt);background:var(--cobalt-soft);border:1px solid var(--cobalt);border-radius:999px;padding:4px 11px;text-decoration:none;white-space:nowrap}
+.gpa-badge::before{content:"★"}
+.gpa-badge:hover{background:var(--cobalt);color:#fff}
+.tb-gpa{font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--cobalt);background:var(--cobalt-soft);border-radius:999px;padding:2px 8px;margin-left:10px;white-space:nowrap;vertical-align:middle}
+.hero .open-to{margin-top:14px;font-size:16px;color:var(--ink-2);max-width:60ch}
+.hero .open-to b{color:var(--ink);font-weight:600}
+
+/* Case study stats link to where each one is explained */
+a.stat{text-decoration:none;color:inherit}
+a.stat i{font-style:normal;font-size:12.5px;font-weight:600;color:var(--cobalt);margin-top:2px}
+a.stat:hover i,a.stat:focus-visible i{text-decoration:underline;text-underline-offset:3px}
+.checks li[id]{scroll-margin-top:90px;border-radius:6px;transition:background-color .6s}
+.checks li[id]:target{background:var(--cobalt-soft)}
+
+/* Keep reading cards at the end of a case study */
+.keep-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+
+@media (max-width:720px){
+  /* Phones: show the three proof numbers right under the headline */
+  #top{display:flex;flex-direction:column}
+  #top .hero,#top .hero>div{display:contents}
+  #top .portrait{order:0}
+  #top .kicker{order:1;margin-top:14px}
+  #top h1{order:2}
+  #top .proof{order:3;margin-top:20px;gap:10px}
+  #top .lede,#top .open-to{order:4}
+  #top .cta-row{order:5}
+  #top .praise{order:6}
+  #top .pf{padding:14px 16px}
+  #top .pf .pn{font-size:30px}
+  #top .pf .pd{display:none}
+  .keep-cards{grid-template-columns:minmax(0,1fr)}
+  .tb-gpa{margin-left:8px}
+}
