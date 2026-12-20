@@ -251,6 +251,12 @@ a.pf:hover{border-color:var(--cobalt)}
 .also h3{font-size:18px;font-weight:700}
 .also p{font-size:14.5px;color:var(--ink-2);margin-top:5px}
 .also .mini-links{margin-top:8px;font-size:14px}
+/* "Also built" tiles that link somewhere open it on a click anywhere in the tile */
+.also>.tile{position:relative;cursor:pointer}
+.also>.tile .stretch::after{content:"";position:absolute;inset:0}
+.also>.tile .over{position:relative;z-index:1}
+.also>.tile:hover h3{color:var(--cobalt)}
+.also>.tile:hover .stretch{text-decoration:underline;text-underline-offset:3px}
 
 /* compact experience */
 .tl-skills{display:flex;flex-wrap:wrap;gap:6px;margin-top:26px}
