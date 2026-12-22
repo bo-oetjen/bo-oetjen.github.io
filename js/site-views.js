@@ -92,6 +92,7 @@ const css = `
 .tm-split{margin-top:32px}
 .tm-split .gal,.pv .tm-split .gal{margin-top:0;max-width:none}
 .tm-side{margin-top:18px}
+.tm-note{margin:10px 0 0;font-size:14px;line-height:1.45;opacity:.75}
 .tm-side:empty{display:none}
 .tm-sec{margin-top:52px;max-width:1040px}
 .tm-h{font-size:clamp(24px,3vw,30px);line-height:1.15;margin:0 0 14px;font-weight:800}
@@ -169,6 +170,7 @@ SITE.splitView = function (g, p, phColors) {
     steady(() => { putBack(); slot.appendChild(homes[key].card); homes[key].card.scrollTop = 0; active = key; fit(); });
   };
   makeGallery(host, p.gallery, phColors, n => { cur = n; pull(p.gallery[n].key); });
+  if (d.note) host.insertAdjacentHTML('beforeend', `<p class="tm-note">${E(d.note)}</p>`);
   const sync = () => {
     const fr = host.querySelector('.gal-frame');
     split.style.setProperty('--below', Math.max(0, host.offsetHeight - (fr ? fr.offsetHeight : 0)) + 'px'); fit();
