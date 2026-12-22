@@ -121,8 +121,41 @@ window.makeGallery = function (host, slides, colors, onShow) {
   host.innerHTML = `<div class="gal-frame"><img tabindex="0" alt=""><button class="gal-btn prev" aria-label="Previous screenshot">${arrow(0)}</button><button class="gal-btn next" aria-label="Next screenshot">${arrow(1)}</button></div><p class="gal-cap" aria-live="polite"></p><div class="gal-foot"><div class="gal-dots">${items.map((s, n) => `<button aria-label="Show ${SITE.esc(s.name)}"></button>`).join('')}</div><span class="gal-count"></span></div>`;
   const img = host.querySelector('img'), cap = host.querySelector('.gal-cap'), cnt = host.querySelector('.gal-count'), dots = [...host.querySelectorAll('.gal-dots button')];
   if (items.length < 2) { host.querySelectorAll('.gal-btn, .gal-foot').forEach(el => el.hidden = true); }
+  /* Auto-advance: next photo every 10 seconds. Any use of the arrows, dots, keys, swipe or the
+     enlarged view stops it, and so does a touch on the photos or their text on a phone; it starts
+     again after a minute with no use. It also waits while the pointer is over the photos or their text, while the page or carousel is out of view, and never
+     runs for people who ask their device to reduce motion. */
+  let timer = null;
+  const times = () => Object.assign({ auto: 10000, idle: 60000 }, SITE.galTimes || {});
+  const still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  let hovering = false;
+  const zone = () => host.closest('.tm-split') || host;
+  setTimeout(() => {
+    const z = zone();
+    z.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovering = true; });
+    z.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hovering = false; });
+    z.addEventListener('touchstart', () => used(), { passive: true });
+  });
+  const canRun = () => {
+    if (document.hidden || host.closest('[hidden]')) return false;
+    if (lb && !lb.hidden) return false;
+    if (hovering) return false;
+    const r = host.getBoundingClientRect();
+    return r.bottom >= 0 && r.top <= (innerHeight || document.documentElement.clientHeight);
+  };
+  const schedule = ms => {
+    clearTimeout(timer);
+    if (still || items.length < 2) return;
+    timer = setTimeout(() => {
+      if (!host.isConnected) return;
+      if (canRun()) { show((i + 1) % items.length); preload(); }
+      schedule(times().auto);
+    }, ms);
+  };
+  const preload = () => { const n = items[(i + 1) % items.length]; if (n.src) new Image().src = n.url; };
+  const used = () => schedule(times().idle);
   const g = {
-    go(d, inLb) { show((i + d + items.length) % items.length, inLb); },
+    go(d, inLb) { used(); show((i + d + items.length) % items.length, inLb); },
     focus() { img.focus(); }
   };
   function show(n, inLb) {
@@ -142,13 +175,15 @@ window.makeGallery = function (host, slides, colors, onShow) {
   function open() { lightbox(); lb.g = g; lb.querySelectorAll('.gal-btn').forEach(b => b.hidden = items.length < 2); fillLb(); lb.hidden = false; document.body.style.overflow = 'hidden'; lb.querySelector('.lb-x').focus(); }
   host.querySelector('.prev').onclick = () => g.go(-1);
   host.querySelector('.next').onclick = () => g.go(1);
-  dots.forEach((b, k) => b.onclick = () => show(k));
-  img.onclick = open;
-  img.onkeydown = e => { if (e.key === 'Enter') open(); if (e.key === 'ArrowLeft') g.go(-1); if (e.key === 'ArrowRight') g.go(1); };
+  dots.forEach((b, k) => b.onclick = () => { used(); show(k); });
+  img.onclick = () => { used(); open(); };
+  img.onkeydown = e => { if (e.key === 'Enter') { used(); open(); } if (e.key === 'ArrowLeft') g.go(-1); if (e.key === 'ArrowRight') g.go(1); };
   let x0 = null;
   img.addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
   img.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) g.go(dx < 0 ? 1 : -1); x0 = null; });
   show(0);
+  preload();
+  schedule(times().auto);
 };
 
 /* Hash routing between the home page and a project page. */
