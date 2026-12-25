@@ -32,7 +32,7 @@ window.SITE = {
         ['Study insights', 'Study time by course and week set against grades, showing how the hours I put in translate into results.'],
         ['Built like a product', 'Installed as a Mac app, synced across my devices, with its own feature backlog from idea to done.']
       ],
-      gallery: [ { src: 'uc-command-center.webp', ...S('This Week', 'Tasks by day with course tags and time estimates, shown with sample data.') } ] },
+      gallery: [{"src": "img/uc/01-this-week.webp?v=1", "name": "This Week", "text": "The week planned around study hours, with tasks by day and some already done."}, {"src": "img/uc/02-task-detail.webp?v=1", "name": "Task details", "text": "One task’s time estimate, sub-tasks, comments and timer."}, {"src": "img/uc/03-calendar.webp?v=1", "name": "Calendar", "text": "Due dates, class days, UC dates and holidays, filtered by course."}, {"src": "img/uc/04-calendar-settings.webp?v=1", "name": "Calendar Settings", "text": "Study hours by day, semester dates and class times that drive weekly planning."}, {"src": "img/uc/05-advising-overview.webp?v=1", "name": "Academic Advising", "text": "Credit progress toward the degree, action items and the advisor card."}, {"src": "img/uc/06-course-plan.webp?v=1", "name": "Course Plan", "text": "The recommended path to graduation, term by term."}, {"src": "img/uc/07-requirements.webp?v=1", "name": "Requirements", "text": "Every program course with its prerequisite rule and status."}, {"src": "img/uc/08-advisor-questions.webp?v=1", "name": "Advisor Questions", "text": "Questions for the advisor, with the answers logged."}, {"src": "img/uc/09-notes-quiz-blocks.webp?v=1", "name": "Notes", "text": "Formatted notes for each course and certification, with the quiz block menu open."}, {"src": "img/uc/10-quiz-exam-prep.webp?v=1", "name": "Quiz/Exam Prep", "text": "Pick what a practice set covers and which past quizzes and exams set the style, plus saved sets."}, {"src": "img/uc/11-course-overview.webp?v=1", "name": "Course Overview", "text": "How a course’s grade is weighted, plus instructor details."}, {"src": "img/uc/12-grades-rules.webp?v=1", "name": "Grades", "text": "Scores with the syllabus rules applied, such as dropping the lowest quiz."}, {"src": "img/uc/13-statistics.webp?v=1", "name": "Statistics", "text": "Study hours by week across every course."}, {"src": "img/uc/14-statistics-week.webp?v=1", "name": "A Week in Detail", "text": "What made up one week’s study hours, task by task."}, {"src": "img/uc/15-statistics-courses.webp?v=1", "name": "Time and Grades", "text": "Hours spent and grades by course, side by side."}] },
     { id: 'family-cruise-planner', group: 'life', kind: 'Personal · Family', name: 'Family Cruise Planner',
       big: '12', unit: 'travelers planning without a group text',
       sum: "A shared planner that lets several families plan a milestone Alaska cruise and own their own decisions.",
@@ -83,6 +83,10 @@ const css = `
 .lb{position:fixed;inset:0;background:rgba(8,8,10,.94);z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 16px 24px;gap:14px}
 .lb[hidden],.gal-btn[hidden],.gal-foot[hidden]{display:none}
 .lb img{max-width:min(100%,1400px);max-height:calc(100% - 90px);object-fit:contain;border-radius:6px}
+.lb.tall{justify-content:flex-start;overflow-y:auto;overflow-x:hidden}
+.lb.tall img{max-height:none;width:min(100%,1000px);max-width:100%;height:auto;flex:none}
+.lb.tall .gal-btn,.lb.tall .lb-x{position:fixed}
+.lb.tall .lb-cap{flex:none;padding-bottom:8px}
 .lb .gal-btn{background:#fff;color:#111}
 .lb .gal-btn.prev{left:max(12px,2vw)}.lb .gal-btn.next{right:max(12px,2vw)}
 .lb-cap{color:#eee;text-align:center;max-width:70ch;font-size:16px}
@@ -169,7 +173,11 @@ window.makeGallery = function (host, slides, colors, onShow) {
   }
   function fillLb() {
     const s = items[i];
-    lb.querySelector('img').src = s.url; lb.querySelector('img').alt = img.alt;
+    const li = lb.querySelector('img');
+    li.onload = () => { lb.classList.toggle('tall', li.naturalHeight > li.naturalWidth * 1.2); };
+    lb.classList.remove('tall'); lb.scrollTop = 0;
+    li.src = s.url; li.alt = img.alt;
+    if (li.complete && li.naturalWidth) li.onload();
     lb.querySelector('.lb-cap').innerHTML = `<b>${SITE.esc(s.name)}.</b> ${SITE.esc(s.text)} <span style="opacity:.7">· ${i + 1} of ${items.length}</span>`;
   }
   function open() { lightbox(); lb.g = g; lb.querySelectorAll('.gal-btn').forEach(b => b.hidden = items.length < 2); fillLb(); lb.hidden = false; document.body.style.overflow = 'hidden'; lb.querySelector('.lb-x').focus(); }
